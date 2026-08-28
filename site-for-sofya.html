@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Наши цели</title>
+    <style>
+        /* ---------- RESET & БАЗА ---------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f4f6fb;
+            min-height: 100vh;
+            padding: 24px 20px 40px;
+            color: #1e293b;
+        }
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+        input,
+        textarea {
+            font-family: inherit;
+            outline: none;
+        }
+
+        /* ---------- КОНТЕЙНЕР ---------- */
+        .app {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ---------- ШАПКА ---------- */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffffdd;
+            backdrop-filter: blur(6px);
+            padding: 16px 24px;
+            border-radius: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            margin-bottom: 28px;
+            border: 1px solid #ffffff88;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-left h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header-left span {
+            font-size: 26px;
+        }
+        .header-stats {
+            display: flex;
+            gap: 18px;
+            font-size: 14px;
+            color: #475569;
+        }
+        .header-stats .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        .header-stats .stat-item .num {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .btn-add {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-add:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+        .btn-add:active {
+            transform: scale(0.96);
+        }
+
+        /* ---------- ТРИ КОЛОНКИ ---------- */
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .column {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 16px 14px 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            border: 1px solid #ffffff88;
+            min-height: 300px;
+            transition: background 0.2s;
+        }
+        .column-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px 12px 4px;
+            border-bottom: 2px solid #e9edf4;
+            margin-bottom: 16px;
+        }
+        .column-header .col-title {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .column-header .col-title .badge {
+            font-size: 13px;
+            font-weight: 600;
+            background: #e9edf4;
+            padding: 0 10px;
+            border-radius: 30px;
+            color: #475569;
+        }
+        .column-header .col-count {
+            font-size: 13px;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 2px 12px;
+            border-radius: 30px;
+        }
+        .column-empty {
+            text-align: center;
+            color: #94a3b8;
+            padding: 40px 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .column-empty span {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Цвета колонок */
+        .column-1 .col-title {
+            color: #4f46e5;
+        }
+        .column-1 .column-header {
+            border-bottom-color: #4f46e5;
+        }
+        .column-2 .col-title {
+            color: #0b8b4c;
+        }
+        .column-2 .column-header {
+            border-bottom-color: #0b8b4c;
+        }
+        .column-3 .col-title {
+            color: #d97706;
+        }
+        .column-3 .column-header {
+            border-bottom-color: #d97706;
+        }
+
+        /* ---------- КАРТОЧКА ЦЕЛИ ---------- */
+        .goal-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 14px 16px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef2f6;
+            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+            position: relative;
+        }
+        .goal-card:last-child {
+            margin-bottom: 0;
+        }
+        .goal-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Верх карточки: заголовок + кнопки */
+        .goal-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .goal-title {
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 1.3;
+            word-break: break-word;
+            color: #0f172a;
+        }
+        .goal-title .check-indicator {
+            margin-right: 6px;
+        }
+        .goal-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .goal-actions button {
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 18px;
+            line-height: 1;
+            padding: 0 4px;
+            transition: color 0.2s, background 0.2s;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+        }
+        .goal-actions button:hover {
+            background: #f1f5f9;
+        }
+        .goal-actions .btn-edit:hover {
+            color: #4f46e5;
+        }
+        .goal-actions .btn-delete:hover {
+            color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .goal-desc {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 10px;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+
+        /* ---------- ОБЫЧНАЯ ЦЕЛЬ (без счётчика) ---------- */
+        .goal-checkbox-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .goal-checkbox-wrap input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #4f46e5;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .goal-checkbox-wrap label {
+            font-size: 14px;
+            color: #475569;
+            cursor: pointer;
+            user-select: none;
+        }
+        .goal-checkbox-wrap .status-text {
+            font-size: 13px;
+            font-weight: 500;
+            margin-left: auto;
+            color: #94a3b8;
+        }
+        .goal-checkbox-wrap .status-text.done {
+            color: #16a34a;
+        }
+
+        /* ---------- ЦЕЛЬ СО СЧЁТЧИКОМ ---------- */
+        .counter-area {
+            margin-top: 8px;
+        }
+        .counter-progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .counter-progress-track {
+            flex: 1;
+            height: 8px;
+            background: #e9edf4;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .counter-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            background: #4f46e5;
+            transition: width 0.3s ease, background 0.4s ease;
+        }
+        .counter-progress-fill.done {
+            background: #22c55e;
+        }
+        .counter-numbers {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            white-space: nowrap;
+            min-width: 60px;
+            text-align: right;
+        }
+        .counter-numbers .target {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .counter-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .counter-buttons .btn-counter {
+            width: 34px;
+            height: 34px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #334155;
+            transition: background 0.15s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .counter-buttons .btn-counter:hover {
+            background: #e2e8f0;
+        }
+        .counter-buttons .btn-counter:active {
+            transform: scale(0.92);
+        }
+        .counter-buttons .btn-counter.plus {
+            background: #4f46e5;
+            color: #fff;
+        }
+        .counter-buttons .btn-counter.plus:hover {
+            background: #4338ca;
+        }
+        .counter-buttons .btn-counter.minus:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .counter-buttons .btn-reset-counter {
+            font-size: 12px;
+            color: #94a3b8;
+            background: transparent;
+            padding: 0 8px;
+            border-radius: 20px;
+            transition: color 0.2s;
+            margin-left: auto;
+        }
+        .counter-buttons .btn-reset-counter:hover {
+            color: #ef4444;
+        }
+
+        /* ---------- СОСТОЯНИЕ "ВЫПОЛНЕНО" для карточки ---------- */
+        .goal-card.done {
+            border-color: #86efac;
+            background: #f0fdf4;
+        }
+        .goal-card.done .goal-title {
+            color: #166534;
+        }
+        .goal-card.done .counter-progress-fill {
+            background: #22c55e;
+        }
+        .goal-card.done .counter-numbers {
+            color: #16a34a;
+        }
+
+        /* ---------- МОДАЛКА ---------- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal {
+            background: #ffffff;
+            border-radius: 28px;
+            max-width: 500px;
+            width: 100%;
+            padding: 28px 32px 32px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0f172a;
+        }
+        .modal-close {
+            margin-left: auto;
+            background: transparent;
+            font-size: 24px;
+            color: #94a3b8;
+            padding: 0 4px;
+            transition: color 0.2s;
+        }
+        .modal-close:hover {
+            color: #ef4444;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+            background: #fafbfc;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #4f46e5;
+            background: #fff;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .form-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .form-row .form-group {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            padding-top: 4px;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #334155;
+            cursor: pointer;
+            padding: 6px 14px;
+            border-radius: 30px;
+            background: #f1f5f9;
+            transition: background 0.15s;
+        }
+        .radio-group label:hover {
+            background: #e2e8f0;
+        }
+        .radio-group input[type="radio"] {
+            accent-color: #4f46e5;
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+        .radio-group label.active-radio {
+            background: #e0e7ff;
+            color: #4f46e5;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+            justify-content: flex-end;
+        }
+        .form-actions .btn-secondary {
+            padding: 10px 24px;
+            border-radius: 40px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.15s;
+        }
+        .form-actions .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        .form-actions .btn-primary {
+            padding: 10px 28px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+        .form-actions .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+        }
+        .form-actions .btn-primary:active {
+            transform: scale(0.96);
+        }
+
+        .counter-target-field {
+            display: none;
+        }
+        .counter-target-field.visible {
+            display: block;
+        }
+
+        /* ---------- АДАПТИВ ---------- */
+        @media (max-width: 820px) {
+            .columns {
+                grid-template-columns: 1fr 1fr;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+            }
+            .header-left {
+                justify-content: center;
+            }
+            .header-stats {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .btn-add {
+                justify-content: center;
+            }
+        }
+        @media (max-width: 540px) {
+            .columns {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            body {
+                padding: 12px 10px 30px;
+            }
+            .modal {
+                padding: 20px;
+            }
+            .header-left h1 {
+                font-size: 20px;
+            }
+            .header-stats .stat-item {
+                font-size: 12px;
+                padding: 2px 10px;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .goal-card {
+                padding: 12px 14px;
+            }
+        }
+
+        /* ---------- СКРОЛЛ ---------- */
+        .column-scroll {
+            max-height: 70vh;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .column-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .column-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .column-scroll::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 20px;
+        }
+
+        /* ---------- ПОДСКАЗКА ПРИ ПЕРЕВЫПОЛНЕНИИ ---------- */
+        .goal-card.overdone {
+            border-color: #fbbf24;
+            background: #fffbeb;
+        }
+        .goal-card.overdone .goal-title {
+            color: #92400e;
+        }
+        .goal-card.overdone .counter-progress-fill {
+            background: #f59e0b;
+        }
+        .goal-card.overdone .counter-numbers {
+            color: #b45309;
+        }
+
+        /* ---------- МЕЛОЧИ ---------- */
+        .text-muted {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .mt-1 {
+            margin-top: 4px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .gap-2 {
+            gap: 8px;
+        }
+        .w-full {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app" id="app">
+        <!-- ШАПКА -->
+        <header class="header">
+            <div class="header-left">
+                <span>🎯</span>
+                <h1>Наши цели</h1>
+            </div>
+            <div class="header-stats" id="headerStats">
+                <span class="stat-item">📌 Всего: <span class="num" id="totalGoals">0</span></span>
+                <span class="stat-item">✅ Выполнено: <span class="num" id="completedGoals">0</span></span>
+            </div>
+            <button class="btn-add" id="openModalBtn">➕ Добавить цель</button>
+        </header>
+
+        <!-- КОЛОНКИ -->
+        <div class="columns" id="columnsContainer">
+            <!-- Колонка 1 -->
+            <div class="column column-1" data-col="1">
+                <div class="column-header">
+                    <div class="col-title">① <span class="badge">Вера</span></div>
+                    <span class="col-count" id="colCount1">0</span>
+                </div>
+                <div class="column-scroll" id="colContent1">
+                    <div class="column-empty"><span>📭</span>Пока пусто<br /><small>добавьте цель</small></div>
+                </div>
+            </div>
+            <!-- Колонка 2 -->
+            <div class="column column-2" data-col="2">
+                <div class="column-header">
+                    <div class="col-title">② <span class="badge">София</span></div>
+                    <span class="col-count" id="colCount2">0</span>
+                </div>
+                <div class="column-scroll" id="colContent2">
+                    <div class="column-empty"><span>📭</span>Пока пусто<br /><small>добавьте цель</small></div>
+                </div>
+            </div>
+            <!-- Колонка 3 -->
+            <div class="column column-3" data-col="3">
+                <div class="column-header">
+                    <div class="col-title">③ <span class="badge">Настя</span></div>
+                    <span class="col-count" id="colCount3">0</span>
+                </div>
+                <div class="column-scroll" id="colContent3">
+                    <div class="column-empty"><span>📭</span>Пока пусто<br /><small>добавьте цель</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-title" id="modalTitle">
+                ➕ Новая цель
+                <button class="modal-close" id="closeModalBtn">✕</button>
+            </div>
+            <form id="goalForm" novalidate>
+                <div class="form-group">
+                    <label for="goalTitle">Название *</label>
+                    <input type="text" id="goalTitle" placeholder="Например: Прочитать книгу" required />
+                </div>
+                <div class="form-group">
+                    <label for="goalDesc">Описание (необязательно)</label>
+                    <textarea id="goalDesc" placeholder="Добавьте детали…" rows="2"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Столбик</label>
+                        <div class="radio-group" id="columnRadio">
+                            <label class="active-radio"><input type="radio" name="column" value="1" checked /> ①</label>
+                            <label><input type="radio" name="column" value="2" /> ②</label>
+                            <label><input type="radio" name="column" value="3" /> ③</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Тип цели</label>
+                        <div class="radio-group" id="typeRadio">
+                            <label class="active-radio"><input type="radio" name="type" value="simple" checked /> ☐ Обычная</label>
+                            <label><input type="radio" name="type" value="counter" /> 🔢 Счётчик</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group counter-target-field" id="counterTargetField">
+                    <label for="goalTarget">Целевое значение</label>
+                    <input type="number" id="goalTarget" placeholder="Например: 100" min="1" value="10" />
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelModalBtn">Отмена</button>
+                    <button type="submit" class="btn-primary" id="submitGoalBtn">➕ Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- ДАННЫЕ ----------
+            let goals = [];
+            const STORAGE_KEY = 'goals_app_data';
+
+            // ---------- DOM-ссылки ----------
+            const colContents = {
+                1: document.getElementById('colContent1'),
+                2: document.getElementById('colContent2'),
+                3: document.getElementById('colContent3'),
+            };
+            const colCounts = {
+                1: document.getElementById('colCount1'),
+                2: document.getElementById('colCount2'),
+                3: document.getElementById('colCount3'),
+            };
+            const totalGoalsEl = document.getElementById('totalGoals');
+            const completedGoalsEl = document.getElementById('completedGoals');
+
+            const modalOverlay = document.getElementById('modalOverlay');
+            const openModalBtn = document.getElementById('openModalBtn');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const goalForm = document.getElementById('goalForm');
+            const goalTitle = document.getElementById('goalTitle');
+            const goalDesc = document.getElementById('goalDesc');
+            const goalTarget = document.getElementById('goalTarget');
+            const counterTargetField = document.getElementById('counterTargetField');
+            const modalTitle = document.getElementById('modalTitle');
+            const submitBtn = document.getElementById('submitGoalBtn');
+
+            const columnRadios = document.querySelectorAll('input[name="column"]');
+            const typeRadios = document.querySelectorAll('input[name="type"]');
+
+            // ---------- РЕЖИМ РЕДАКТИРОВАНИЯ ----------
+            let editingGoalId = null;
+
+            // ---------- РАБОТА С LOCALSTORAGE ----------
+            function loadData() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            goals = parsed;
+                            return;
+                        }
+                    }
+                } catch (_) { /* ignore */ }
+                goals = [];
+            }
+
+            function saveData() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(goals));
+            }
+
+            // ---------- ГЕНЕРАЦИЯ ID ----------
+            function genId() {
+                return Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+            }
+
+            // ---------- СОЗДАНИЕ ЦЕЛИ ----------
+            function createGoal(title, desc, column, type, target) {
+                const goal = {
+                    id: genId(),
+                    title: title.trim(),
+                    desc: desc.trim() || '',
+                    column: Number(column),
+                    type: type, // 'simple' | 'counter'
+                    target: type === 'counter' ? Number(target) : 0,
+                    current: 0,
+                    completed: false,
+                    createdAt: Date.now(),
+                };
+                if (type === 'counter' && goal.target < 1) goal.target = 1;
+                return goal;
+            }
+
+            // ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
+            function isCounterGoal(goal) {
+                return goal.type === 'counter';
+            }
+
+            function isGoalCompleted(goal) {
+                if (isCounterGoal(goal)) {
+                    return goal.current >= goal.target;
+                }
+                return goal.completed === true;
+            }
+
+            function isGoalOverdone(goal) {
+                if (isCounterGoal(goal)) {
+                    return goal.current > goal.target;
+                }
+                return false;
+            }
+
+            function getColumnGoals(col) {
+                return goals.filter(g => g.column === col);
+            }
+
+            function getCompletedCount(col) {
+                return getColumnGoals(col).filter(g => isGoalCompleted(g)).length;
+            }
+
+            function getTotalCount(col) {
+                return getColumnGoals(col).length;
+            }
+
+            function getAllCompleted() {
+                return goals.filter(g => isGoalCompleted(g)).length;
+            }
+
+            // ---------- РЕНДЕРИНГ ----------
+            function render() {
+                for (let col of [1, 2, 3]) {
+                    colContents[col].innerHTML = '';
+                }
+
+                const grouped = { 1: [], 2: [], 3: [] };
+                for (let g of goals) {
+                    if (grouped[g.column]) grouped[g.column].push(g);
+                }
+
+                for (let col of [1, 2, 3]) {
+                    grouped[col].sort((a, b) => a.createdAt - b.createdAt);
+                }
+
+                for (let col of [1, 2, 3]) {
+                    const container = colContents[col];
+                    const list = grouped[col] || [];
+
+                    if (list.length === 0) {
+                        container.innerHTML =
+                            `<div class="column-empty"><span>📭</span>Пока пусто<br /><small>добавьте цель</small></div>`;
+                    } else {
+                        for (let goal of list) {
+                            const card = createGoalCard(goal);
+                            container.appendChild(card);
+                        }
+                    }
+
+                    colCounts[col].textContent = `${getCompletedCount(col)}/${getTotalCount(col)}`;
+                }
+
+                totalGoalsEl.textContent = goals.length;
+                completedGoalsEl.textContent = getAllCompleted();
+
+                saveData();
+            }
+
+            // ---------- СОЗДАНИЕ КАРТОЧКИ ----------
+            function createGoalCard(goal) {
+                const card = document.createElement('div');
+                card.className = 'goal-card';
+                card.dataset.id = goal.id;
+
+                const completed = isGoalCompleted(goal);
+                const overdone = isGoalOverdone(goal);
+
+                if (completed && isCounterGoal(goal)) {
+                    if (overdone) {
+                        card.classList.add('overdone');
+                    } else {
+                        card.classList.add('done');
+                    }
+                } else if (completed && !isCounterGoal(goal)) {
+                    card.classList.add('done');
+                }
+
+                // ----- Верх: заголовок + кнопки -----
+                const top = document.createElement('div');
+                top.className = 'goal-top';
+
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'goal-title';
+                if (!isCounterGoal(goal)) {
+                    const indicator = document.createElement('span');
+                    indicator.className = 'check-indicator';
+                    indicator.textContent = completed ? '✅' : '☐';
+                    titleSpan.appendChild(indicator);
+                }
+                const titleText = document.createTextNode(goal.title);
+                titleSpan.appendChild(titleText);
+                top.appendChild(titleSpan);
+
+                // Контейнер для кнопок
+                const actions = document.createElement('div');
+                actions.className = 'goal-actions';
+
+                // Кнопка редактирования
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn-edit';
+                editBtn.textContent = '✏️';
+                editBtn.setAttribute('aria-label', 'Редактировать цель');
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    startEditGoal(goal.id);
+                });
+                actions.appendChild(editBtn);
+
+                // Кнопка удаления
+                const delBtn = document.createElement('button');
+                delBtn.className = 'btn-delete';
+                delBtn.textContent = '✕';
+                delBtn.setAttribute('aria-label', 'Удалить цель');
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteGoal(goal.id);
+                });
+                actions.appendChild(delBtn);
+
+                top.appendChild(actions);
+                card.appendChild(top);
+
+                // ----- Описание -----
+                if (goal.desc) {
+                    const descDiv = document.createElement('div');
+                    descDiv.className = 'goal-desc';
+                    descDiv.textContent = goal.desc;
+                    card.appendChild(descDiv);
+                }
+
+                // ----- Тело в зависимости от типа -----
+                if (isCounterGoal(goal)) {
+                    const counterArea = document.createElement('div');
+                    counterArea.className = 'counter-area';
+
+                    const progressWrap = document.createElement('div');
+                    progressWrap.className = 'counter-progress-wrap';
+
+                    const track = document.createElement('div');
+                    track.className = 'counter-progress-track';
+                    const fill = document.createElement('div');
+                    fill.className = 'counter-progress-fill';
+                    if (completed) {
+                        fill.classList.add('done');
+                    }
+                    const pct = goal.target > 0 ? Math.min(100, (goal.current / goal.target) * 100) : 0;
+                    fill.style.width = pct + '%';
+                    track.appendChild(fill);
+                    progressWrap.appendChild(track);
+
+                    const nums = document.createElement('span');
+                    nums.className = 'counter-numbers';
+                    nums.innerHTML = `${goal.current} <span class="target">/ ${goal.target}</span>`;
+                    progressWrap.appendChild(nums);
+
+                    counterArea.appendChild(progressWrap);
+
+                    const btns = document.createElement('div');
+                    btns.className = 'counter-buttons';
+
+                    const minusBtn = document.createElement('button');
+                    minusBtn.className = 'btn-counter minus';
+                    minusBtn.textContent = '−';
+                    minusBtn.disabled = goal.current <= 0;
+                    minusBtn.addEventListener('click', () => changeCounter(goal.id, -1));
+                    btns.appendChild(minusBtn);
+
+                    const plusBtn = document.createElement('button');
+                    plusBtn.className = 'btn-counter plus';
+                    plusBtn.textContent = '+';
+                    plusBtn.addEventListener('click', () => changeCounter(goal.id, 1));
+                    btns.appendChild(plusBtn);
+
+                    const resetBtn = document.createElement('button');
+                    resetBtn.className = 'btn-reset-counter';
+                    resetBtn.textContent = '↺ сброс';
+                    resetBtn.addEventListener('click', () => resetCounter(goal.id));
+                    btns.appendChild(resetBtn);
+
+                    counterArea.appendChild(btns);
+                    card.appendChild(counterArea);
+
+                } else {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'goal-checkbox-wrap';
+
+                    const cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.checked = completed;
+                    cb.addEventListener('change', () => toggleSimpleGoal(goal.id));
+                    wrap.appendChild(cb);
+
+                    const label = document.createElement('label');
+                    label.textContent = completed ? '✔ Выполнено' : 'Отметить выполненным';
+                    label.addEventListener('click', () => {
+                        cb.checked = !cb.checked;
+                        toggleSimpleGoal(goal.id);
+                    });
+                    wrap.appendChild(label);
+
+                    const status = document.createElement('span');
+                    status.className = 'status-text' + (completed ? ' done' : '');
+                    status.textContent = completed ? '✅' : '⏳';
+                    wrap.appendChild(status);
+
+                    card.appendChild(wrap);
+                }
+
+                return card;
+            }
+
+            // ---------- ОПЕРАЦИИ С ЦЕЛЯМИ ----------
+            function addGoal(goal) {
+                goals.push(goal);
+                render();
+            }
+
+            function deleteGoal(id) {
+                if (!confirm('Удалить эту цель?')) return;
+                goals = goals.filter(g => g.id !== id);
+                render();
+            }
+
+            function toggleSimpleGoal(id) {
+                const goal = goals.find(g => g.id === id);
+                if (!goal || isCounterGoal(goal)) return;
+                goal.completed = !goal.completed;
+                render();
+            }
+
+            function changeCounter(id, delta) {
+                const goal = goals.find(g => g.id === id);
+                if (!goal || !isCounterGoal(goal)) return;
+                const newVal = goal.current + delta;
+                if (newVal < 0) return;
+                goal.current = newVal;
+                render();
+            }
+
+            function resetCounter(id) {
+                const goal = goals.find(g => g.id === id);
+                if (!goal || !isCounterGoal(goal)) return;
+                if (!confirm('Сбросить счётчик на 0?')) return;
+                goal.current = 0;
+                render();
+            }
+
+            // ---------- РЕДАКТИРОВАНИЕ ----------
+            function startEditGoal(id) {
+                const goal = goals.find(g => g.id === id);
+                if (!goal) return;
+
+                editingGoalId = id;
+                // Заполняем поля
+                goalTitle.value = goal.title;
+                goalDesc.value = goal.desc || '';
+                // Выбираем столбик
+                document.querySelector(`input[name="column"][value="${goal.column}"]`).checked = true;
+                // Выбираем тип
+                document.querySelector(`input[name="type"][value="${goal.type}"]`).checked = true;
+                if (isCounterGoal(goal)) {
+                    goalTarget.value = goal.target;
+                } else {
+                    goalTarget.value = '10';
+                }
+                updateCounterFieldVisibility();
+                updateRadioStyles();
+
+                // Меняем заголовок и кнопку
+                modalTitle.innerHTML = `✏️ Редактировать цель <button class="modal-close" id="closeModalBtn">✕</button>`;
+                submitBtn.textContent = '💾 Сохранить';
+                // Переназначаем обработчик закрытия, так как innerHTML удалил старую кнопку
+                document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+
+                openModal();
+            }
+
+            function saveEditedGoal() {
+                const goal = goals.find(g => g.id === editingGoalId);
+                if (!goal) return;
+
+                const title = goalTitle.value.trim();
+                if (!title) {
+                    alert('Введите название цели');
+                    goalTitle.focus();
+                    return;
+                }
+
+                const desc = goalDesc.value.trim();
+                const column = Number(document.querySelector('input[name="column"]:checked')?.value || 1);
+                const newType = document.querySelector('input[name="type"]:checked')?.value || 'simple';
+
+                let target = 1;
+                if (newType === 'counter') {
+                    const raw = parseInt(goalTarget.value.trim(), 10);
+                    if (isNaN(raw) || raw < 1) {
+                        alert('Введите целевое значение (число >= 1)');
+                        goalTarget.focus();
+                        return;
+                    }
+                    target = raw;
+                }
+
+                // Обновляем поля
+                goal.title = title;
+                goal.desc = desc;
+                goal.column = column;
+
+                // Если тип меняется, сбрасываем прогресс
+                if (goal.type !== newType) {
+                    goal.type = newType;
+                    goal.target = newType === 'counter' ? target : 0;
+                    goal.current = 0;
+                    goal.completed = false;
+                } else {
+                    // тип не меняется, обновляем только target (если счётчик)
+                    if (newType === 'counter') {
+                        goal.target = target;
+                        // Если текущее значение больше нового, можно оставить как есть или скорректировать?
+                        // Оставляем current, но если current > target, то цель станет выполненной/перевыполненной.
+                    }
+                }
+
+                // Если стала простой, завершаем
+                if (newType === 'simple') {
+                    goal.completed = false;
+                }
+
+                render();
+                closeModal();
+                editingGoalId = null;
+            }
+
+            // ---------- МОДАЛКА ----------
+            function openModal() {
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                editingGoalId = null;
+                // Возвращаем заголовок и кнопку для добавления
+                modalTitle.innerHTML = `➕ Новая цель <button class="modal-close" id="closeModalBtn">✕</button>`;
+                submitBtn.textContent = '➕ Добавить';
+                // Перепривязываем обработчик
+                document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            }
+
+            function updateCounterFieldVisibility() {
+                const isCounter = document.querySelector('input[name="type"]:checked')?.value === 'counter';
+                counterTargetField.classList.toggle('visible', isCounter);
+            }
+
+            function updateRadioStyles() {
+                document.querySelectorAll('.radio-group').forEach(group => {
+                    group.querySelectorAll('label').forEach(label => {
+                        const radio = label.querySelector('input[type="radio"]');
+                        if (radio && radio.checked) {
+                            label.classList.add('active-radio');
+                        } else {
+                            label.classList.remove('active-radio');
+                        }
+                    });
+                });
+            }
+
+            // ---------- ОБРАБОТЧИКИ МОДАЛКИ ----------
+            openModalBtn.addEventListener('click', () => {
+                // Сброс режима редактирования, если вдруг
+                editingGoalId = null;
+                // Сброс полей
+                goalTitle.value = '';
+                goalDesc.value = '';
+                goalTarget.value = '10';
+                document.querySelector('input[name="column"][value="1"]').checked = true;
+                document.querySelector('input[name="type"][value="simple"]').checked = true;
+                updateCounterFieldVisibility();
+                updateRadioStyles();
+                modalTitle.innerHTML = `➕ Новая цель <button class="modal-close" id="closeModalBtn">✕</button>`;
+                submitBtn.textContent = '➕ Добавить';
+                document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+                openModal();
+                goalTitle.focus();
+            });
+
+            // Обработчик закрытия (привяжем позже через делегирование)
+            function handleModalClose(e) {
+                if (e.target === modalOverlay || e.target.closest('.modal-close') || e.target.closest('#cancelModalBtn')) {
+                    closeModal();
+                }
+            }
+            modalOverlay.addEventListener('click', handleModalClose);
+            cancelModalBtn.addEventListener('click', closeModal);
+
+            // Переключение типа цели
+            typeRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    updateCounterFieldVisibility();
+                    updateRadioStyles();
+                });
+            });
+            columnRadios.forEach(radio => {
+                radio.addEventListener('change', updateRadioStyles);
+            });
+
+            // Отправка формы
+            goalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                if (editingGoalId !== null) {
+                    saveEditedGoal();
+                } else {
+                    // Добавление новой
+                    const title = goalTitle.value.trim();
+                    if (!title) {
+                        alert('Введите название цели');
+                        goalTitle.focus();
+                        return;
+                    }
+
+                    const desc = goalDesc.value.trim();
+                    const column = Number(document.querySelector('input[name="column"]:checked')?.value || 1);
+                    const type = document.querySelector('input[name="type"]:checked')?.value || 'simple';
+
+                    let target = 1;
+                    if (type === 'counter') {
+                        const raw = parseInt(goalTarget.value.trim(), 10);
+                        if (isNaN(raw) || raw < 1) {
+                            alert('Введите целевое значение (число >= 1)');
+                            goalTarget.focus();
+                            return;
+                        }
+                        target = raw;
+                    }
+
+                    const goal = createGoal(title, desc, column, type, target);
+                    addGoal(goal);
+                    closeModal();
+                }
+            });
+
+            // Закрытие по Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            // ---------- ИНИЦИАЛИЗАЦИЯ ----------
+            loadData();
+            render();
+
+            if (goals.length === 0) {
+                // ----- СТОЛБИК 2 (колонка №2) -----
+                const col2 = [
+                    createGoal('не скатиться до троечницы', '', 2, 'simple', 0),
+                    createGoal('не бросить чирлидинг', '', 2, 'simple', 0),
+                    createGoal('попасть на фотосет чирлидинга', '', 2, 'simple', 0),
+                    createGoal('похудеть до 50', '', 2, 'counter', 50),
+                    createGoal('нарисовать 100 Артов', '', 2, 'counter', 100),
+                    createGoal('нарисовать 50 работ в традишке', '', 2, 'counter', 50),
+                ];
+
+                // ----- СТОЛБИК 1 (колонка №1) -----
+                const col1 = [
+                    createGoal('помириться', '', 1, 'simple', 0),
+                    createGoal('стать лучше в музыкалке', '', 1, 'simple', 0),
+                    createGoal('стать лучше в рисовании', '', 1, 'simple', 0),
+                    createGoal('150 Артов', '', 1, 'counter', 150),
+                    createGoal('найти себя в новом творчестве', '', 1, 'simple', 0),
+                    createGoal('писать фанфики', '', 1, 'simple', 0),
+                    createGoal('заниматься спортом, постройнеть', '', 1, 'simple', 0),
+                    createGoal('улучшить математику', '', 1, 'simple', 0),
+                    createGoal('воспитать кота', '', 1, 'simple', 0),
+                    createGoal('3 новых друга', '', 1, 'counter', 3),
+                    createGoal('уговорить Самиру не переезжать в Москву', '', 1, 'simple', 0),
+                ];
+
+                // ----- СТОЛБИК 3 (колонка №3) -----
+                const col3 = [
+                    createGoal('описать 6-7 курсы фанфика (55 глав)', '', 3, 'counter', 55),
+                    createGoal('выиграть в какой-нибудь олимпиаде по математике', '', 3, 'simple', 0),
+                    createGoal('65 баллов ЕГЭ инфа', '', 3, 'counter', 65),
+                    createGoal('65 баллов ЕГЭ русский', '', 3, 'counter', 65),
+                    createGoal('65 баллов ЕГЭ физика', '', 3, 'counter', 65),
+                    createGoal('85 баллов ЕГЭ профмат', '', 3, 'counter', 85),
+                    createGoal('выпуститься из музыкалки', '', 3, 'simple', 0),
+                    createGoal('проект СОТЫ', '', 3, 'simple', 0),
+                    createGoal('похудеть до 65', '', 3, 'counter', 65),
+                    createGoal('догнать курс по олимпиадной математике', '', 3, 'simple', 0),
+                ];
+
+                const demo = [...col1, ...col2, ...col3];
+
+                demo.find(g => g.title === 'нарисовать 100 Артов').current = 45;
+                demo.find(g => g.title === '150 Артов').current = 30;
+                demo.find(g => g.title === 'похудеть до 50').current = 5;
+                demo.find(g => g.title === 'описать 6-7 курсы фанфика (55 глав)').current = 10;
+                demo.find(g => g.title === '65 баллов ЕГЭ инфа').current = 20;
+                demo.find(g => g.title === '65 баллов ЕГЭ русский').current = 15;
+                demo.find(g => g.title === '85 баллов ЕГЭ профмат').current = 10;
+                demo.find(g => g.title === 'похудеть до 65').current = 8;
+                demo.find(g => g.title === '3 новых друга').current = 1;
+
+                goals = demo;
+                render();
+            }
+
+            console.log('🎯 Цели загружены. Всего:', goals.length);
+
+        })();
+    </script>
+
+</body>
+</html>
